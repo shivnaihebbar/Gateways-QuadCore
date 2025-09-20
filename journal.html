@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Journal — Wellbeing Companion</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root{
+      --bg:#F0FAF5;          /* Creamy pastel background */
+      --card:#ffffff;
+      --primary:#10B981;     /* Teal green */
+      --secondary:#374151;   /* Dark text */
+      --accent:#34D399;      /* Lighter teal accent */
+      --radius:20px;
+      --shadow:0 15px 30px rgba(0,0,0,0.08);
+      --text:#1F2937;
+      --placeholder:#9CA3AF;
+    }
+
+    body{
+      margin:0;
+      font-family:'Inter', sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+
+    header{
+      padding:20px 40px;
+      background:linear-gradient(90deg,#D1FAE5,#6EE7B7,#A7F3D0);
+      box-shadow:0 2px 10px rgba(0,0,0,0.06);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-radius:0 0 var(--radius) var(--radius);
+    }
+
+    header a{
+      text-decoration:none;
+      color:var(--secondary);
+      font-weight:600;
+      font-size:16px;
+      transition:0.2s;
+    }
+
+    header a:hover{ color:var(--primary); }
+
+    .container{
+      max-width:700px;
+      margin:50px auto;
+      padding:30px;
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      position:relative;
+    }
+
+    h2{
+      font-size:30px;
+      margin-bottom:20px;
+      color:var(--primary);
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:700;
+    }
+
+    textarea{
+      width:100%;
+      min-height:200px;
+      padding:18px;
+      border-radius:20px;
+      border:1px solid #D1D5DB;
+      font-size:16px;
+      resize:none;
+      transition:0.3s;
+      font-family:'Inter', sans-serif;
+      color:var(--text);
+      background:#F9FEF7;  /* Soft pastel cream */
+    }
+
+    textarea::placeholder{
+      color:var(--placeholder);
+      font-style:italic;
+    }
+
+    textarea:focus{
+      outline:none;
+      border-color:var(--primary);
+      box-shadow:0 0 12px rgba(16,185,129,0.2);
+      background:#FFFFFF;
+    }
+
+    .btn{
+      margin-top:14px;
+      padding:14px 24px;
+      border-radius:20px;
+      font-weight:600;
+      border:none;
+      cursor:pointer;
+      font-size:16px;
+      transition:0.3s;
+      text-align:center;
+    }
+
+    .btn.primary{
+      background:linear-gradient(90deg,#10B981,#059669);
+      color:white;
+      box-shadow:0 6px 15px rgba(16,185,129,0.3);
+    }
+
+    .btn.primary:hover{
+      background:linear-gradient(90deg,#059669,#10B981);
+      box-shadow:0 8px 20px rgba(16,185,129,0.4);
+    }
+
+    .btn.secondary{
+      background:#E5F5EB;
+      color:var(--secondary);
+    }
+
+    .btn.secondary:hover{
+      background:#D1F2DD;
+    }
+
+    #entryCount{
+      font-weight:600;
+      color:var(--secondary);
+      margin-top:12px;
+      display:block;
+    }
+
+    /* Decorative gradient circles */
+    .bg-decor{
+      position:absolute;
+      width:180px;
+      height:180px;
+      border-radius:50%;
+      filter:blur(120px);
+      z-index:-1;
+    }
+
+    .bg-decor.top-left{
+      top:-60px;
+      left:-60px;
+      background:radial-gradient(circle,#10B981,transparent);
+    }
+
+    .bg-decor.bottom-right{
+      bottom:-60px;
+      right:-60px;
+      background:radial-gradient(circle,#34D399,transparent);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-decor top-left"></div>
+  <div class="bg-decor bottom-right"></div>
+
+  <header>
+    <div><a href="index.html">Wellbeing Companion</a></div>
+    <nav><a href="dashboard.html">Dashboard</a></nav>
+  </header>
+
+  <div class="container">
+    <h2>📖 Journal</h2>
+    <textarea id="journalText" placeholder="Write about your day, feelings, or reflections..."></textarea>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
+      <button class="btn primary" id="saveJournal">Save</button>
+      <button class="btn secondary" id="clearJournal">Clear</button>
+    </div>
+    <p id="entryCount">Entries saved: 0</p>
+  </div>
+
+  <script>
+    const STORAGE='wc_journal';
+    let journal=JSON.parse(localStorage.getItem(STORAGE)||'[]');
+
+    function updateCount(){
+      document.getElementById('entryCount').textContent = "Entries saved: " + journal.length;
+    }
+    updateCount();
+
+    document.getElementById('saveJournal').onclick = () => {
+      const text=document.getElementById('journalText').value.trim();
+      if(!text) return;
+      journal.push({text,date:new Date().toISOString()});
+      localStorage.setItem(STORAGE,JSON.stringify(journal));
+      document.getElementById('journalText').value="";
+      updateCount();
+    }
+
+    document.getElementById('clearJournal').onclick = () => {
+      if(confirm("Clear all journal entries?")){
+        journal=[];localStorage.setItem(STORAGE,"[]");updateCount();
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Self-Assessment — Wellbeing Companion</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#FFFDF7;
+      --card:#ffffff;
+      --primary:#4FD1C5;
+      --accent:#10B981;
+      --warn:#F59E0B;
+      --danger:#EF4444;
+      --muted:#555555;
+      --radius:16px;
+      --shadow:0 15px 30px rgba(0,0,0,0.08);
+    }
+
+    body{
+      margin:0;
+      font-family:'Inter',sans-serif;
+      background:var(--bg);
+      color:#111827;
+    }
+
+    header{
+      padding:20px 40px;
+      background:white;
+      box-shadow:0 2px 10px rgba(0,0,0,0.06);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    header a{
+      text-decoration:none;
+      color:var(--primary);
+      font-weight:600;
+      font-size:16px;
+      transition:0.2s;
+    }
+
+    header a:hover{ color:#0f766e; }
+
+    .container{
+      max-width:700px;
+      margin:50px auto;
+      padding:30px;
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    h2{
+      font-family:'Comfortaa', cursive;
+      font-size:36px;
+      margin-bottom:24px;
+      color:var(--primary);
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    form p{
+      font-weight:500;
+      margin-bottom:16px;
+      font-size:16px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:16px;
+      font-size:15px;
+    }
+
+    select{
+      margin-top:6px;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid #D1D5DB;
+      width:100%;
+      font-size:14px;
+      transition:0.2s;
+    }
+
+    select:hover, select:focus{
+      border-color:var(--primary);
+      outline:none;
+    }
+
+    .btn{
+      margin-top:20px;
+      padding:12px 20px;
+      border-radius:12px;
+      background:linear-gradient(90deg,var(--primary),var(--accent));
+      color:white;
+      font-weight:600;
+      border:none;
+      cursor:pointer;
+      font-size:16px;
+      transition:0.3s;
+      box-shadow:0 6px 15px rgba(79,70,229,0.3);
+    }
+
+    .btn:hover{
+      background:linear-gradient(90deg,var(--accent),var(--primary));
+      box-shadow:0 8px 20px rgba(79,70,229,0.4);
+    }
+
+    #assessmentResult{
+      margin-top:20px;
+      font-weight:600;
+      font-size:16px;
+      color:#111827;
+      text-align:center;
+    }
+
+    .progress-bar{
+      height:18px;
+      background:#E5E7EB;
+      border-radius:12px;
+      overflow:hidden;
+      margin-top:16px;
+      box-shadow:inset 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .progress-fill{
+      height:100%;
+      width:0%;
+      border-radius:12px;
+      transition:width 0.6s ease, background 0.6s ease;
+    }
+
+    /* Decorative gradient circles */
+    .bg-decor{
+      position:absolute;
+      width:150px;
+      height:150px;
+      border-radius:50%;
+      filter:blur(100px);
+      z-index:-1;
+    }
+
+    .bg-decor.top-left{
+      top:-50px;
+      left:-50px;
+      background:radial-gradient(circle,var(--primary),transparent);
+    }
+
+    .bg-decor.bottom-right{
+      bottom:-50px;
+      right:-50px;
+      background:radial-gradient(circle,var(--accent),transparent);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-decor top-left"></div>
+  <div class="bg-decor bottom-right"></div>
+
+  <header>
+    <div><a href="index.html">Wellbeing Companion</a></div>
+    <nav><a href="dashboard.html">Dashboard</a></nav>
+  </header>
+
+  <div class="container">
+    <h2>🩺 Self-Assessment</h2>
+    <p>Check-in with yourself! These simple questions help you understand your mental and emotional wellbeing.</p>
+
+    <form id="assessmentForm" onsubmit="event.preventDefault();submitAssessment()">
+      <p>Over the last 2 weeks, how often have you been bothered by:</p>
+      
+      <label>1. Feeling down, depressed, or hopeless?<br>
+        <select name="q1">
+          <option value="0">Not at all</option>
+          <option value="1">Several days</option>
+          <option value="2">More than half the days</option>
+          <option value="3">Nearly every day</option>
+        </select>
+      </label>
+
+      <label>2. Trouble relaxing or feeling anxious?<br>
+        <select name="q2">
+          <option value="0">Not at all</option>
+          <option value="1">Several days</option>
+          <option value="2">More than half the days</option>
+          <option value="3">Nearly every day</option>
+        </select>
+      </label>
+
+      <label>3. Trouble falling or staying asleep?<br>
+        <select name="q3">
+          <option value="0">Not at all</option>
+          <option value="1">Several days</option>
+          <option value="2">More than half the days</option>
+          <option value="3">Nearly every day</option>
+        </select>
+      </label>
+
+      <button class="btn">Submit</button>
+    </form>
+
+    <div id="assessmentResult"></div>
+    <div class="progress-bar">
+      <div id="assessmentFill" class="progress-fill"></div>
+    </div>
+
+  </div>
+
+  <script>
+    function submitAssessment(){
+      const f = document.getElementById("assessmentForm");
+      const total = +f.q1.value + +f.q2.value + +f.q3.value;
+
+      let msg="", color="";
+      if(total <= 2){ msg="✅ Low symptoms"; color="#10B981"; }
+      else if(total <=5){ msg="⚠️ Moderate"; color="#F59E0B"; }
+      else{ msg="❗ High, consider support"; color="#EF4444"; }
+
+      document.getElementById('assessmentResult').textContent = `Score: ${total} — ${msg}`;
+
+      const fill = document.getElementById('assessmentFill');
+      fill.style.width = (total/9*100) + "%";
+      fill.style.background = color;
+    }
+  </script>
+
+</body>
+</html>

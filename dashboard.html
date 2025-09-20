@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wellbeing Companion — Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --primary: #4FD1C5;
+            --secondary: #B2F7EF;
+            --accent: #10B981;
+            --bg: #FFFDF7;
+            --card: #FFFFFF;
+            --muted: #555555;
+            --radius: 16px;
+            --shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: #111827;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        header {
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+        header .logo {
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--primary);
+        }
+        header nav a {
+            margin: 0 14px;
+            text-decoration: none;
+            color: #555555;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        header nav a:hover {
+            color: var(--primary);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 32px auto;
+            padding: 0 20px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+        
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        h2, h3 {
+            margin-bottom: 16px;
+            color: #111827;
+        }
+        .btn {
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 0;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.2s;
+        }
+        .btn:hover {
+            background: #38b2ac;
+        }
+        .btn.secondary {
+            background: #B2F7EF;
+            color: #111827;
+        }
+        .btn.secondary:hover {
+            background: #A0E7E5;
+        }
+        
+        .mood-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            justify-content: space-between;
+        }
+        .mood-buttons button {
+            flex: 1;
+            padding: 14px;
+            border-radius: 12px;
+            border: 0;
+            background: #E0FCF9;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: 0.2s;
+            color: #111827;
+        }
+        .mood-buttons span {
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        
+        input {
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--secondary);
+            width: 100%;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        aside .card {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        canvas {
+            margin-top: 20px;
+            border-radius: 12px;
+        }
+        .muted {
+            font-size: 13px;
+            color: var(--muted);
+        }
+        
+        /* --- Chatbot Popup Styles --- */
+        #chatbotBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            padding: 14px 20px;
+            border-radius: 50px;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: 0.2s;
+        }
+        #chatbotPopup {
+            display: none;
+            position: fixed;
+            bottom: 80px;
+            right: 30px;
+            width: 350px;
+            max-width: 90%;
+            height: 450px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+            z-index: 1000;
+            flex-direction: column;
+        }
+
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #fafafa;
+        }
+
+        .chat-input {
+            padding: 16px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 8px;
+        }
+
+        #chatMessageInput {
+            flex-grow: 1;
+            padding: 12px;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        #sendChatBtn {
+            padding: 12px 20px;
+            border-radius: 20px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            line-height: 1.4;
+            font-size: 15px;
+        }
+
+        .user-message {
+            background: #e0f2f1;
+            align-self: flex-end;
+            text-align: right;
+        }
+
+        .bot-message {
+            background: #f1f1f1;
+            align-self: flex-start;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Wellbeing Companion</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+    </nav>
+</header>
+
+<div class="container">
+    <main class="grid">
+        <section>
+            <div class="card">
+                <h2>Dashboard</h2>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0">
+                    <div><strong id="avgScreen">--</strong>
+                        <div class="muted">Avg Screen</div>
+                    </div>
+                    <div><strong id="avgSleep">--</strong>
+                        <div class="muted">Avg Sleep</div>
+                    </div>
+                    <div><strong id="moodScore">--</strong>
+                        <div class="muted">Avg Mood</div>
+                    </div>
+                </div>
+                <canvas id="screenChart" height="120"></canvas>
+                <canvas id="sleepChart" height="120"></canvas>
+                <canvas id="moodChart" height="120"></canvas>
+            </div>
+        </section>
+
+        <aside style="display:flex;flex-direction:column;gap:24px">
+
+            <div class="card">
+                <h3>Mood Check-in</h3>
+                <div class="mood-buttons">
+                    <button data-mood="9">😄<span>Happy</span></button>
+                    <button data-mood="7">🙂<span>Content</span></button>
+                    <button data-mood="5">😐<span>Neutral</span></button>
+                    <button data-mood="3">😟<span>Worried</span></button>
+                    <button data-mood="1">😢<span>Sad</span></button>
+                </div>
+                <input id="screenInput" type="number" placeholder="Screen time (min)">
+                <input id="sleepInput" type="number" placeholder="Sleep hours">
+                <input id="note" placeholder="Note (optional)">
+                <button class="btn" id="saveMood">Save Mood</button>
+            </div>
+
+            <div class="card">
+                <h3>Weekly Mood Summary</h3>
+                <p class="muted">A quick view of your mood trend over the week.</p>
+                <p id="weeklyMood">--</p>
+            </div>
+
+            <div class="card">
+                <h3>Journal Summary</h3>
+                <p class="muted">Quick view of your entries.</p>
+                <p>Entries saved: <span id="entryCount">0</span></p>
+                <a href="journal.html" class="btn secondary">Open Journal</a>
+            </div>
+
+            <div class="card">
+                <h3>Self-Assessment</h3>
+                <p class="muted">Check your wellbeing through a short questionnaire.</p>
+                <a href="self_assessment.html" class="btn secondary">Open Self-Assessment</a>
+            </div>
+
+            <div class="card">
+                <h3>ML Prediction</h3>
+                <p class="muted">Get a wellbeing prediction based on your data.</p>
+                <a href="ml_prediction.html" class="btn secondary">View My Prediction</a>
+            </div>
+
+        </aside>
+    </main>
+</div>
+
+<a href="#" id="chatbotBtn">💬 Verve</a>
+
+<div id="chatbotPopup">
+    <div style="background: var(--primary); color:white; padding: 16px; font-weight:600; display:flex; justify-content: space-between; align-items:center;">
+        Chatbot
+        <span id="closeChatbot" style="cursor:pointer; font-weight:bold;">✖</span>
+    </div>
+    <div class="chat-container">
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input">
+            <input type="text" id="chatMessageInput" placeholder="Type a message...">
+            <button id="sendChatBtn">Send</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const qs = s => document.querySelector(s);
+    const qsa = s => document.querySelectorAll(s);
+
+    const STORAGE = { moods: 'wc_moods', journal: 'wc_journal', screen: 'wc_screen', sleep: 'wc_sleep', lastMood: 'wc_lastMood', chatHistory: 'wc_chat_history' };
+    const CHATBOT_URL = 'http://127.0.0.1:5000/chat';
+
+    let store = {
+        moods: JSON.parse(localStorage.getItem(STORAGE.moods) || '[]'),
+        journal: JSON.parse(localStorage.getItem(STORAGE.journal) || '[]'),
+        screen: JSON.parse(localStorage.getItem(STORAGE.screen) || '[120,200,150,180,170,210,160]'),
+        sleep: JSON.parse(localStorage.getItem(STORAGE.sleep) || '[7,6.5,7.2,6,7.5,8,6.8]'),
+        lastMood: localStorage.getItem(STORAGE.lastMood) || null,
+    };
+
+    let chatHistory = JSON.parse(localStorage.getItem(STORAGE.chatHistory) || '[]');
+
+    // Highlight last mood
+    function highlightLastMood() {
+        qsa('.mood-buttons button').forEach(btn => {
+            btn.style.background = '#E0FCF9';
+            btn.style.color = '#111827';
+            if (store.lastMood && btn.dataset.mood === store.lastMood) {
+                btn.style.background = 'var(--accent)';
+                btn.style.color = 'white';
+                qs('#note').dataset.score = store.lastMood;
+            }
+        });
+    }
+
+    // Update stats
+    function updateStats() {
+        const avg = arr => arr.reduce((a, b) => a + b, 0) / arr.length;
+        qs('#avgScreen').textContent = Math.round(avg(store.screen)) + "m";
+        qs('#avgSleep').textContent = avg(store.sleep).toFixed(1) + "h";
+        const moods = store.moods.map(m => m.score);
+        qs('#moodScore').textContent = moods.length ? (avg(moods).toFixed(1) + " / 10") : "--";
+        qs('#entryCount').textContent = store.journal.length;
+
+        if (moods.length) {
+            const last7 = moods.slice(-7);
+            const avgMood = last7.reduce((a, b) => a + b, 0) / last7.length;
+            let summary = "Mixed";
+            if (avgMood >= 8) summary = "Mostly Happy";
+            else if (avgMood >= 6) summary = "Content";
+            else if (avgMood >= 4) summary = "Neutral";
+            else if (avgMood >= 2) summary = "Worried";
+            else summary = "Sad";
+            qs('#weeklyMood').textContent = summary;
+        } else qs('#weeklyMood').textContent = "--";
+    }
+
+    // Charts
+    let screenChart, sleepChart, moodChart;
+    function createCharts() {
+        const len = 7;
+        const screenData = store.screen.slice(-len);
+        const sleepData = store.sleep.slice(-len);
+        const moodData = store.moods.slice(-len).map(m => m.score);
+        const labels = Array.from({
+            length: screenData.length
+        }, (_, i) => "Day " + (i + 1));
+
+        if (screenChart) screenChart.destroy();
+        screenChart = new Chart(qs('#screenChart'), {
+            type: 'bar',
+            data: {
+                labels,
+                datasets: [{
+                    data: screenData,
+                    label: "Screen (min)",
+                    backgroundColor: 'var(--primary)'
+                }]
+            }
+        });
+
+        if (sleepChart) sleepChart.destroy();
+        sleepChart = new Chart(qs('#sleepChart'), {
+            type: 'line',
+            data: {
+                labels,
+                datasets: [{
+                    data: sleepData,
+                    label: "Sleep (h)",
+                    borderColor: 'var(--accent)',
+                    fill: false,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: {
+                        display: true
+                    }
+                }
+            }
+        });
+
+        if (moodChart) moodChart.destroy();
+        moodChart = new Chart(qs('#moodChart'), {
+            type: 'line',
+            data: {
+                labels,
+                datasets: [{
+                    data: moodData,
+                    label: "Mood",
+                    borderColor: '#10B981',
+                    fill: false,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: {
+                        display: true
+                    }
+                }
+            }
+        });
+    }
+
+    // Mood selection
+    qsa('.mood-buttons button').forEach(b => {
+        b.onclick = () => {
+            qsa('.mood-buttons button').forEach(btn => {
+                btn.style.background = '#E0FCF9';
+                btn.style.color = '#111827';
+            });
+            b.style.background = 'var(--accent)';
+            b.style.color = 'white';
+            qs('#note').dataset.score = b.dataset.mood;
+            store.lastMood = b.dataset.mood;
+            localStorage.setItem(STORAGE.lastMood, store.lastMood);
+        }
+    });
+
+    // Save mood + screen + sleep
+    qs('#saveMood').onclick = () => {
+        const moodScore = qs('#note').dataset.score;
+        const screenVal = +qs('#screenInput').value;
+        const sleepVal = +qs('#sleepInput').value;
+
+        if (!moodScore) return alert("Pick mood");
+        if (!screenVal || !sleepVal) return alert("Enter screen and sleep values");
+
+        store.moods.push({
+            score: +moodScore,
+            note: qs('#note').value,
+            date: new Date().toISOString()
+        });
+        store.screen.push(screenVal);
+        store.sleep.push(sleepVal);
+
+        localStorage.setItem(STORAGE.moods, JSON.stringify(store.moods));
+        localStorage.setItem(STORAGE.screen, JSON.stringify(store.screen));
+        localStorage.setItem(STORAGE.sleep, JSON.stringify(store.sleep));
+
+        qs('#note').value = '';
+        qs('#screenInput').value = '';
+        qs('#sleepInput').value = '';
+        delete qs('#note').dataset.score;
+
+        highlightLastMood();
+        updateStats();
+        createCharts();
+    };
+
+    highlightLastMood();
+    updateStats();
+    createCharts();
+
+    // --- Chatbot Functionality ---
+    const chatbotBtn = document.getElementById("chatbotBtn");
+    const chatbotPopup = document.getElementById("chatbotPopup");
+    const closeChatbot = document.getElementById("closeChatbot");
+    const chatMessagesContainer = document.getElementById('chatMessages');
+    const chatMessageInput = document.getElementById('chatMessageInput');
+    const sendChatBtn = document.getElementById('sendChatBtn');
+
+    // Display welcome message or saved history
+    if (chatHistory.length === 0) {
+        appendMessage('Hello, I am Verve, a caring companion for your mental health. I’m here to listen and offer support.', 'bot');
+    } else {
+        chatHistory.forEach(msg => appendMessage(msg.text, msg.sender, false));
+    }
+
+    function appendMessage(text, sender, save = true) {
+        const messageDiv = document.createElement('div');
+        messageDiv.classList.add('message', `${sender}-message`);
+        messageDiv.textContent = text;
+        chatMessagesContainer.appendChild(messageDiv);
+        chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
+
+        if (save) {
+            chatHistory.push({
+                text,
+                sender
+            });
+            localStorage.setItem(STORAGE.chatHistory, JSON.stringify(chatHistory));
+        }
+    }
+
+    async function sendMessage() {
+        const message = chatMessageInput.value.trim();
+        if (!message) return;
+
+        appendMessage(message, 'user');
+        chatMessageInput.value = '';
+
+        try {
+            const response = await fetch(CHATBOT_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    message: message
+                }),
+            });
+
+            if (!response.ok) {
+                throw new Error(`Server error: ${response.status}`);
+            }
+
+            const data = await response.json();
+            appendMessage(data.reply, 'bot');
+        } catch (error) {
+            console.error('Failed to send message:', error);
+            appendMessage('Sorry, I am unable to connect to the chatbot right now. Please try again later.', 'bot');
+        }
+    }
+
+    sendChatBtn.addEventListener('click', sendMessage);
+    chatMessageInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            sendMessage();
+        }
+    });
+
+    // Chatbot popup
+    chatbotBtn.addEventListener("click", () => {
+        chatbotPopup.style.display = "flex";
+    });
+    closeChatbot.addEventListener("click", () => {
+        chatbotPopup.style.display = "none";
+    });
+</script>
+</body>
+</html>

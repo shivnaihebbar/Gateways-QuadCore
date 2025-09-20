@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wellbeing Companion — Home</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4FD1C5;
+            --accent: #10B981;
+            --bg: #FFFDF7;
+            --card: #ffffff;
+            --text: #111827;
+            --subtext: #555555;
+            --radius: 16px;
+            --shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        header .logo {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        header nav a {
+            margin: 0 12px;
+            text-decoration: none;
+            color: var(--subtext);
+            font-weight: 500;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        header nav a:hover {
+            color: var(--primary);
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero {
+            text-align: left;
+            padding: 100px 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: var(--radius);
+            margin: 20px 0;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 32px;
+            max-width: 700px;
+        }
+
+        .hero .btn {
+            padding: 16px 32px;
+            background: white;
+            color: var(--primary);
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .hero .btn:hover {
+            background: #f3f3f3;
+            transform: scale(1.05);
+        }
+
+        .text-section {
+            margin: 50px auto;
+        }
+
+        .text-section h2 {
+            color: var(--primary);
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .text-section p {
+            font-size: 18px;
+            color: var(--text);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .text-section ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0 auto;
+            text-align: left;
+            max-width: 700px;
+        }
+        
+        .text-section li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+            font-size: 18px;
+            color: var(--text);
+        }
+
+        .text-section li:before {
+            content: '•';
+            color: var(--primary);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        .testimonial-section {
+            background: #E5F7F5;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: var(--radius);
+            margin: 40px 0;
+        }
+
+        .testimonial-section h2 {
+            color: var(--primary);
+            margin-bottom: 32px;
+            font-size: 32px;
+        }
+
+        .testimonial {
+            max-width: 600px;
+            margin: 0 auto;
+            font-style: italic;
+            color: var(--text);
+            margin-bottom: 24px;
+            font-size: 18px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            color: #9ca3af;
+            background: white;
+            border-top: 2px solid #f0f0f0;
+            margin-top: 50px;
+        }
+
+        /* --- New Chatbot Styles --- */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .chat-input {
+            padding: 16px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 8px;
+        }
+
+        #chatMessageInput {
+            flex-grow: 1;
+            padding: 12px;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        #sendChatBtn {
+            padding: 12px 20px;
+            border-radius: 20px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            line-height: 1.4;
+            font-size: 15px;
+        }
+
+        .user-message {
+            background: #e0f2f1;
+            align-self: flex-end;
+            text-align: right;
+        }
+
+        .bot-message {
+            background: #f1f1f1;
+            align-self: flex-start;
+        }
+
+        /* Chatbot Popup */
+        #chatbotBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            padding: 14px 20px;
+            border-radius: 50px;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: 0.2s;
+        }
+        #chatbotPopup {
+            display: none;
+            position: fixed;
+            bottom: 80px;
+            right: 30px;
+            width: 350px;
+            max-width: 90%;
+            height: 450px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+            z-index: 1000;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Wellbeing Companion</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="resources.html">Resources</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Discover a Healthier, Happier You</h1>
+            <p>Wellbeing Companion helps you maintain mental wellness by providing tools, resources, and guidance that fit seamlessly into your daily life.</p>
+            <a href="dashboard.html" class="btn">Get Started</a>
+        </section>
+
+        <section class="text-section">
+            <h2>Our Approach</h2>
+            <p>We focus on holistic wellbeing. Our platform helps you monitor mental health, gain insights into emotions, and develop sustainable habits.</p>
+            <p>Through personal reflections, guided practices, and supportive resources, you can take small but impactful steps toward a balanced life.</p>
+        </section>
+
+        <section class="text-section">
+            <h2>How We Support You</h2>
+            <p>Wellbeing Companion provides structured guidance for students and young adults looking to prioritize mental and emotional health.</p>
+            <ul>
+                <li>Receive practical advice for managing stress and anxiety.</li>
+                <li>Access educational resources about mental health, mindfulness, and personal growth.</li>
+                <li>Track improvements over time with personalized insights and summaries.</li>
+            </ul>
+        </section>
+
+        <section class="text-section">
+            <h2>Our Mission</h2>
+            <p>Our mission is to empower individuals to understand themselves better, build resilience, and lead a happier, healthier life. We aim to create a safe and private space where mental wellbeing is nurtured daily.</p>
+        </section>
+
+        <section class="testimonial-section">
+            <h2>What Our Users Say</h2>
+            <p class="testimonial">"Wellbeing Companion has completely changed how I track my mental health — it's like having a personal wellness coach." – Ananya</p>
+            <p class="testimonial">"The platform gives me structured guidance and makes reflection an easy part of my daily routine." – Rohan</p>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2025 Wellbeing Companion • Private & Local • All rights reserved
+    </footer>
+
+    <a href="#" id="chatbotBtn">💬 Verve</a>
+
+    <div id="chatbotPopup">
+        <div style="background: var(--primary); color:white; padding: 16px; font-weight:600; display:flex; justify-content: space-between; align-items:center;">
+            Chatbot
+            <span id="closeChatbot" style="cursor:pointer; font-weight:bold;">✖</span>
+        </div>
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input">
+                <input type="text" id="chatMessageInput" placeholder="Type a message...">
+                <button id="sendChatBtn">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const qs = s => document.querySelector(s);
+        const qsa = s => document.querySelectorAll(s);
+
+        const STORAGE = { chatHistory: 'wc_chat_history' };
+        const CHATBOT_URL = 'http://127.0.0.1:5000/chat';
+        let chatHistory = JSON.parse(localStorage.getItem(STORAGE.chatHistory) || '[]');
+
+        const chatbotBtn = document.getElementById("chatbotBtn");
+        const chatbotPopup = document.getElementById("chatbotPopup");
+        const closeChatbot = document.getElementById("closeChatbot");
+        const chatMessagesContainer = document.getElementById('chatMessages');
+        const chatMessageInput = document.getElementById('chatMessageInput');
+        const sendChatBtn = document.getElementById('sendChatBtn');
+
+        // Display welcome message or saved history
+        if (chatHistory.length === 0) {
+            appendMessage('Hello, I am Verve, a caring companion for your mental health. I’m here to listen and offer support.', 'bot');
+        } else {
+            chatHistory.forEach(msg => appendMessage(msg.text, msg.sender, false));
+        }
+
+        function appendMessage(text, sender, save = true) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message', `${sender}-message`);
+            messageDiv.textContent = text;
+            chatMessagesContainer.appendChild(messageDiv);
+            chatMessagesContainer.scrollTop = chatMessagesContainer.scrollHeight;
+
+            if (save) {
+                chatHistory.push({ text, sender });
+                localStorage.setItem(STORAGE.chatHistory, JSON.stringify(chatHistory));
+            }
+        }
+
+        async function sendMessage() {
+            const message = chatMessageInput.value.trim();
+            if (!message) return;
+
+            appendMessage(message, 'user');
+            chatMessageInput.value = '';
+
+            try {
+                const response = await fetch(CHATBOT_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message: message }),
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Server error: ${response.status}`);
+                }
+
+                const data = await response.json();
+                appendMessage(data.reply, 'bot');
+            } catch (error) {
+                console.error('Failed to send message:', error);
+                appendMessage('Sorry, I am unable to connect to the chatbot right now. Please try again later.', 'bot');
+            }
+        }
+
+        sendChatBtn.addEventListener('click', sendMessage);
+        chatMessageInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Chatbot popup
+        chatbotBtn.addEventListener("click", () => {
+            chatbotPopup.style.display = "flex";
+        });
+        closeChatbot.addEventListener("click", () => {
+            chatbotPopup.style.display = "none";
+        });
+    </script>
+</body>
+</html>
